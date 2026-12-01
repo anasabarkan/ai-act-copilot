@@ -1,0 +1,1312 @@
+{
+  "dense": {
+    "hit_rate": 0.7391304347826086,
+    "mrr": 0.6431159420289855,
+    "details": [
+      {
+        "question": "Qu'est-ce qu'un déployeur ?",
+        "attendu": [
+          "article-3-point-4"
+        ],
+        "rang": 1,
+        "top": [
+          "article-3-point-4",
+          "article-26-par-2",
+          "considerant-13",
+          "article-3-point-7",
+          "article-3-point-8"
+        ]
+      },
+      {
+        "question": "Quelles pratiques d'IA sont interdites ?",
+        "attendu": [
+          "article-5"
+        ],
+        "rang": 1,
+        "top": [
+          "article-5-par-8",
+          "considerant-28",
+          "article-5-par-7",
+          "considerant-43",
+          "considerant-5"
+        ]
+      },
+      {
+        "question": "Quelles sont les amendes en cas de non-respect du règlement ?",
+        "attendu": [
+          "article-99"
+        ],
+        "rang": 2,
+        "top": [
+          "article-100-par-2",
+          "article-99-par-3",
+          "article-100-par-3",
+          "article-99-par-9",
+          "article-99-par-5"
+        ]
+      },
+      {
+        "question": "Un chatbot doit-il dire à l'utilisateur qu'il parle à une IA ?",
+        "attendu": [
+          "article-50"
+        ],
+        "rang": null,
+        "top": [
+          "article-54-par-4",
+          "article-65-par-2",
+          "article-92-par-5",
+          "article-65-par-8",
+          "considerant-100"
+        ]
+      },
+      {
+        "question": "Quelles sont les obligations des déployeurs de systèmes d'IA à haut risque ?",
+        "attendu": [
+          "article-26"
+        ],
+        "rang": 1,
+        "top": [
+          "article-26-par-1",
+          "article-26-par-2",
+          "article-26-par-8",
+          "article-26-par-9",
+          "article-26-par-4"
+        ]
+      },
+      {
+        "question": "Est-ce que ce règlement s'applique à une entreprise marocaine qui vend son IA en Europe ?",
+        "attendu": [
+          "article-2"
+        ],
+        "rang": 1,
+        "top": [
+          "article-2-par-1",
+          "considerant-23",
+          "article-74-par-9",
+          "article-3",
+          "article-60-par-4"
+        ]
+      },
+      {
+        "question": "Quelles conditions doivent respecter les données qui servent à entraîner mon IA ?",
+        "attendu": [
+          "article-10"
+        ],
+        "rang": 1,
+        "top": [
+          "article-10-par-2",
+          "considerant-66",
+          "article-10",
+          "article-10-par-1",
+          "considerant-67"
+        ]
+      },
+      {
+        "question": "Est-ce qu'un humain doit pouvoir surveiller et arrêter les décisions de mon IA ?",
+        "attendu": [
+          "article-14"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-170",
+          "article-14-par-4",
+          "article-60-par-8",
+          "considerant-152",
+          "article-14-par-5"
+        ]
+      },
+      {
+        "question": "Une startup peut-elle tester son IA avec l'accompagnement des autorités avant de la lancer ?",
+        "attendu": [
+          "article-57"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-152",
+          "article-60-par-2",
+          "considerant-178",
+          "article-76-par-5",
+          "article-79-par-3"
+        ]
+      },
+      {
+        "question": "Que dois-je faire si mon IA provoque un accident grave ?",
+        "attendu": [
+          "article-73"
+        ],
+        "rang": 1,
+        "top": [
+          "article-73-par-4",
+          "article-3-point-49",
+          "article-73-par-2",
+          "article-73-par-1",
+          "article-73-par-10"
+        ]
+      },
+      {
+        "question": "Qu'est-ce qu'un système d'IA au sens du règlement ?",
+        "attendu": [
+          "article-3-point-1"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-12",
+          "article-2-par-6",
+          "considerant-23",
+          "article-1",
+          "article-6-par-2"
+        ]
+      },
+      {
+        "question": "Qui est considéré comme fournisseur d'un système d'IA ?",
+        "attendu": [
+          "article-3-point-3"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-79",
+          "article-92-par-5",
+          "article-22-par-1",
+          "article-3-point-68",
+          "article-54-par-1"
+        ]
+      },
+      {
+        "question": "C'est quoi un modèle d'IA à usage général ?",
+        "attendu": [
+          "article-3-point-63"
+        ],
+        "rang": 3,
+        "top": [
+          "considerant-99",
+          "considerant-100",
+          "article-3-point-63",
+          "article-3-point-66",
+          "article-54-par-1"
+        ]
+      },
+      {
+        "question": "Qu'est-ce qu'un deepfake selon le règlement ?",
+        "attendu": [
+          "article-3-point-60"
+        ],
+        "rang": null,
+        "top": [
+          "article-6-par-7",
+          "considerant-17",
+          "article-6-par-8",
+          "article-2-par-11",
+          "article-26-par-9"
+        ]
+      },
+      {
+        "question": "À partir de quand le règlement s'applique-t-il ?",
+        "attendu": [
+          "article-113"
+        ],
+        "rang": 1,
+        "top": [
+          "article-113",
+          "article-2-par-9",
+          "article-2-par-12",
+          "article-2-par-6",
+          "considerant-23"
+        ]
+      },
+      {
+        "question": "Mon logiciel d'IA qui trie les CV des candidats est-il à haut risque ?",
+        "attendu": [
+          "annexe-III",
+          "article-6"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-57",
+          "article-10-par-1",
+          "article-27-par-5",
+          "article-9-par-9",
+          "article-9-par-6"
+        ]
+      },
+      {
+        "question": "Comment savoir si mon système d'IA est classé à haut risque ?",
+        "attendu": [
+          "article-6"
+        ],
+        "rang": 1,
+        "top": [
+          "article-6-par-2",
+          "article-6-par-1",
+          "article-9-par-6",
+          "article-6-par-4",
+          "article-80-par-7"
+        ]
+      },
+      {
+        "question": "Est-ce qu'une entreprise peut analyser les émotions de ses salariés avec une IA ?",
+        "attendu": [
+          "article-5"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-18",
+          "considerant-57",
+          "article-3-point-39",
+          "article-92-par-1",
+          "considerant-2"
+        ]
+      },
+      {
+        "question": "La notation sociale des citoyens par une IA est-elle autorisée ?",
+        "attendu": [
+          "article-5"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-31",
+          "article-5-par-4",
+          "considerant-15",
+          "considerant-58",
+          "considerant-32"
+        ]
+      },
+      {
+        "question": "La police peut-elle utiliser la reconnaissance faciale en temps réel dans la rue ?",
+        "attendu": [
+          "article-5"
+        ],
+        "rang": 1,
+        "top": [
+          "article-5-par-4",
+          "considerant-43",
+          "considerant-15",
+          "considerant-34",
+          "considerant-36"
+        ]
+      },
+      {
+        "question": "Que doit contenir la documentation technique d'un système à haut risque ?",
+        "attendu": [
+          "article-11",
+          "annexe-IV"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-71",
+          "article-11",
+          "article-6-par-4",
+          "considerant-66",
+          "article-9-par-1"
+        ]
+      },
+      {
+        "question": "Combien de temps le fournisseur doit-il garder les logs générés par son IA ?",
+        "attendu": [
+          "article-19"
+        ],
+        "rang": 1,
+        "top": [
+          "article-19",
+          "article-18",
+          "article-17-par-2",
+          "article-6-par-4",
+          "considerant-71"
+        ]
+      },
+      {
+        "question": "Dois-je former mes employés qui utilisent de l'IA ?",
+        "attendu": [
+          "article-4"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-57",
+          "article-2-par-11",
+          "annexe-III",
+          "article-26-par-7",
+          "article-2-par-10"
+        ]
+      },
+      {
+        "question": "Dois-je indiquer qu'une image a été générée ou modifiée par une IA ?",
+        "attendu": [
+          "article-50"
+        ],
+        "rang": 1,
+        "top": [
+          "article-50-par-4",
+          "considerant-99",
+          "annexe-IV",
+          "considerant-15",
+          "considerant-134"
+        ]
+      },
+      {
+        "question": "Quelles sont les obligations des fournisseurs de modèles d'IA à usage général ?",
+        "attendu": [
+          "article-53"
+        ],
+        "rang": 1,
+        "top": [
+          "article-53-par-3",
+          "article-53-par-7",
+          "article-56-par-7",
+          "considerant-106",
+          "article-56-par-3"
+        ]
+      },
+      {
+        "question": "Quand un modèle comme GPT est-il considéré comme présentant un risque systémique ?",
+        "attendu": [
+          "article-51",
+          "annexe-XIII"
+        ],
+        "rang": null,
+        "top": [
+          "article-3-point-65",
+          "article-55-par-1",
+          "considerant-110",
+          "article-52-par-3",
+          "considerant-113"
+        ]
+      },
+      {
+        "question": "Quelles obligations supplémentaires pour les modèles d'IA à risque systémique ?",
+        "attendu": [
+          "article-55"
+        ],
+        "rang": 1,
+        "top": [
+          "article-55-par-1",
+          "article-52-par-6",
+          "article-55-par-3",
+          "considerant-114",
+          "article-56-par-7"
+        ]
+      },
+      {
+        "question": "Quelles amendes pour les fournisseurs de modèles d'IA à usage général ?",
+        "attendu": [
+          "article-101"
+        ],
+        "rang": 1,
+        "top": [
+          "article-101-par-3",
+          "article-101-par-4",
+          "article-101-par-2",
+          "article-101-par-5",
+          "article-53-par-3"
+        ]
+      },
+      {
+        "question": "Mon système d'IA à haut risque doit-il porter le marquage CE ?",
+        "attendu": [
+          "article-48"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-129",
+          "article-48",
+          "article-24-par-1",
+          "article-25-par-3",
+          "article-6-par-1"
+        ]
+      },
+      {
+        "question": "Que contient la déclaration UE de conformité ?",
+        "attendu": [
+          "article-47",
+          "annexe-V"
+        ],
+        "rang": 1,
+        "top": [
+          "article-47-par-2",
+          "article-47-par-3",
+          "article-47-par-4",
+          "article-47-par-1",
+          "annexe-V"
+        ]
+      },
+      {
+        "question": "Dois-je enregistrer mon système d'IA dans une base de données européenne ?",
+        "attendu": [
+          "article-49",
+          "article-71"
+        ],
+        "rang": 1,
+        "top": [
+          "article-71-par-5",
+          "article-49-par-2",
+          "article-49-par-1",
+          "article-71-par-2",
+          "article-71-par-3"
+        ]
+      },
+      {
+        "question": "Qui doit réaliser une analyse d'impact sur les droits fondamentaux ?",
+        "attendu": [
+          "article-27"
+        ],
+        "rang": 1,
+        "top": [
+          "article-27-par-4",
+          "article-27-par-2",
+          "article-27-par-5",
+          "considerant-96",
+          "article-27-par-3"
+        ]
+      },
+      {
+        "question": "Ai-je le droit d'obtenir une explication si une IA a pris une décision me concernant ?",
+        "attendu": [
+          "article-86"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-171",
+          "article-86",
+          "article-92-par-5",
+          "article-101-par-2",
+          "annexe-V"
+        ]
+      },
+      {
+        "question": "Où puis-je porter plainte si je pense qu'une IA enfreint le règlement ?",
+        "attendu": [
+          "article-85"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-23",
+          "article-89",
+          "article-54-par-5",
+          "article-60-par-8",
+          "considerant-21"
+        ]
+      },
+      {
+        "question": "Que doit vérifier un importateur avant de vendre un système d'IA à haut risque ?",
+        "attendu": [
+          "article-23"
+        ],
+        "rang": 1,
+        "top": [
+          "article-23-par-2",
+          "article-23-par-4",
+          "article-23-par-1",
+          "article-23-par-7",
+          "considerant-66"
+        ]
+      },
+      {
+        "question": "Quelles sont les obligations d'un distributeur de systèmes d'IA ?",
+        "attendu": [
+          "article-24"
+        ],
+        "rang": 1,
+        "top": [
+          "article-24-par-6",
+          "article-24-par-3",
+          "article-24-par-5",
+          "article-24-par-1",
+          "article-26-par-2"
+        ]
+      },
+      {
+        "question": "Si je modifie fortement un système d'IA acheté, est-ce que je deviens le fournisseur ?",
+        "attendu": [
+          "article-25"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-79",
+          "considerant-86",
+          "article-72-par-1",
+          "article-22-par-2",
+          "article-22-par-1"
+        ]
+      },
+      {
+        "question": "Comment mettre en place un système de gestion des risques pour mon IA ?",
+        "attendu": [
+          "article-9"
+        ],
+        "rang": 1,
+        "top": [
+          "article-9-par-6",
+          "article-9-par-1",
+          "article-9-par-2",
+          "article-9-par-9",
+          "article-9-par-5"
+        ]
+      },
+      {
+        "question": "Quelles exigences de cybersécurité et de robustesse pour une IA à haut risque ?",
+        "attendu": [
+          "article-15"
+        ],
+        "rang": 1,
+        "top": [
+          "article-15-par-1",
+          "considerant-66",
+          "considerant-75",
+          "considerant-7",
+          "article-15-par-3"
+        ]
+      },
+      {
+        "question": "Que doit comprendre le système de gestion de la qualité d'un fournisseur ?",
+        "attendu": [
+          "article-17"
+        ],
+        "rang": 1,
+        "top": [
+          "article-17-par-2",
+          "considerant-81",
+          "article-17-par-4",
+          "annexe-VII",
+          "article-17-par-3"
+        ]
+      },
+      {
+        "question": "Les PME bénéficient-elles d'aides ou d'allègements ?",
+        "attendu": [
+          "article-62"
+        ],
+        "rang": 1,
+        "top": [
+          "article-62-par-2",
+          "article-62-par-1",
+          "article-95-par-4",
+          "article-99-par-6",
+          "article-92-par-5"
+        ]
+      },
+      {
+        "question": "Le règlement s'applique-t-il aux systèmes d'IA militaires ?",
+        "attendu": [
+          "article-2"
+        ],
+        "rang": 1,
+        "top": [
+          "article-2-par-6",
+          "article-2-par-12",
+          "article-2-par-8",
+          "article-2-par-3",
+          "considerant-23"
+        ]
+      },
+      {
+        "question": "Quel est le rôle du Bureau de l'IA ?",
+        "attendu": [
+          "article-64"
+        ],
+        "rang": 1,
+        "top": [
+          "article-64",
+          "article-3-point-47",
+          "article-65-par-8",
+          "article-65-par-2",
+          "article-27-par-5"
+        ]
+      },
+      {
+        "question": "Que se passe-t-il pour les systèmes d'IA déjà sur le marché avant l'application du règlement ?",
+        "attendu": [
+          "article-111"
+        ],
+        "rang": null,
+        "top": [
+          "article-2-par-12",
+          "considerant-178",
+          "article-2-par-8",
+          "article-2-par-1",
+          "article-79-par-9"
+        ]
+      },
+      {
+        "question": "Comment protéger un salarié qui signale une infraction au règlement ?",
+        "attendu": [
+          "article-87"
+        ],
+        "rang": 4,
+        "top": [
+          "considerant-172",
+          "article-73-par-3",
+          "article-2-par-11",
+          "article-87",
+          "article-59-par-2"
+        ]
+      },
+      {
+        "question": "Les personnes qui participent à un test réel d'une IA doivent-elles donner leur consentement ?",
+        "attendu": [
+          "article-61"
+        ],
+        "rang": 1,
+        "top": [
+          "article-61",
+          "article-60-par-5",
+          "article-92-par-5",
+          "article-26-par-2",
+          "considerant-152"
+        ]
+      }
+    ]
+  },
+  "hybride+rerank": {
+    "hit_rate": 0.8478260869565217,
+    "mrr": 0.5735507246376811,
+    "details": [
+      {
+        "question": "Qu'est-ce qu'un déployeur ?",
+        "attendu": [
+          "article-3-point-4"
+        ],
+        "rang": 1,
+        "top": [
+          "article-3-point-4",
+          "considerant-13",
+          "article-3-point-7",
+          "article-3-point-8",
+          "considerant-96"
+        ]
+      },
+      {
+        "question": "Quelles pratiques d'IA sont interdites ?",
+        "attendu": [
+          "article-5"
+        ],
+        "rang": 1,
+        "top": [
+          "article-5",
+          "article-5-par-1",
+          "considerant-28",
+          "article-5-par-7",
+          "article-5-par-6"
+        ]
+      },
+      {
+        "question": "Quelles sont les amendes en cas de non-respect du règlement ?",
+        "attendu": [
+          "article-99"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-168",
+          "article-99",
+          "considerant-169",
+          "article-99-par-3",
+          "article-100-par-2"
+        ]
+      },
+      {
+        "question": "Un chatbot doit-il dire à l'utilisateur qu'il parle à une IA ?",
+        "attendu": [
+          "article-50"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-155",
+          "considerant-97",
+          "considerant-20",
+          "considerant-35",
+          "article-26-par-7"
+        ]
+      },
+      {
+        "question": "Quelles sont les obligations des déployeurs de systèmes d'IA à haut risque ?",
+        "attendu": [
+          "article-26"
+        ],
+        "rang": 1,
+        "top": [
+          "article-26-par-1",
+          "considerant-91",
+          "article-26-par-2",
+          "article-26-par-8",
+          "article-26-par-6"
+        ]
+      },
+      {
+        "question": "Est-ce que ce règlement s'applique à une entreprise marocaine qui vend son IA en Europe ?",
+        "attendu": [
+          "article-2"
+        ],
+        "rang": 1,
+        "top": [
+          "article-2",
+          "article-2-par-1",
+          "considerant-21",
+          "considerant-23",
+          "article-2-par-3"
+        ]
+      },
+      {
+        "question": "Quelles conditions doivent respecter les données qui servent à entraîner mon IA ?",
+        "attendu": [
+          "article-10"
+        ],
+        "rang": 4,
+        "top": [
+          "considerant-67",
+          "considerant-107",
+          "considerant-94",
+          "article-10",
+          "considerant-69"
+        ]
+      },
+      {
+        "question": "Est-ce qu'un humain doit pouvoir surveiller et arrêter les décisions de mon IA ?",
+        "attendu": [
+          "article-14"
+        ],
+        "rang": 1,
+        "top": [
+          "article-14-par-4",
+          "considerant-73",
+          "article-57-par-11",
+          "article-14",
+          "considerant-170"
+        ]
+      },
+      {
+        "question": "Une startup peut-elle tester son IA avec l'accompagnement des autorités avant de la lancer ?",
+        "attendu": [
+          "article-57"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-138",
+          "considerant-139",
+          "article-49",
+          "article-9-par-8",
+          "article-76-par-5"
+        ]
+      },
+      {
+        "question": "Que dois-je faire si mon IA provoque un accident grave ?",
+        "attendu": [
+          "article-73"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-115",
+          "article-73",
+          "article-73-par-6",
+          "considerant-110",
+          "considerant-155"
+        ]
+      },
+      {
+        "question": "Qu'est-ce qu'un système d'IA au sens du règlement ?",
+        "attendu": [
+          "article-3-point-1"
+        ],
+        "rang": 5,
+        "top": [
+          "considerant-119",
+          "considerant-12",
+          "article-79-par-1",
+          "considerant-1",
+          "article-3-point-1"
+        ]
+      },
+      {
+        "question": "Qui est considéré comme fournisseur d'un système d'IA ?",
+        "attendu": [
+          "article-3-point-3"
+        ],
+        "rang": null,
+        "top": [
+          "article-25-par-2",
+          "considerant-79",
+          "article-25",
+          "considerant-86",
+          "article-25-par-3"
+        ]
+      },
+      {
+        "question": "C'est quoi un modèle d'IA à usage général ?",
+        "attendu": [
+          "article-3-point-63"
+        ],
+        "rang": 1,
+        "top": [
+          "article-3-point-63",
+          "considerant-97",
+          "article-3-point-66",
+          "article-51",
+          "considerant-100"
+        ]
+      },
+      {
+        "question": "Qu'est-ce qu'un deepfake selon le règlement ?",
+        "attendu": [
+          "article-3-point-60"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-17",
+          "considerant-81",
+          "article-76",
+          "considerant-51",
+          "article-71-par-5"
+        ]
+      },
+      {
+        "question": "À partir de quand le règlement s'applique-t-il ?",
+        "attendu": [
+          "article-113"
+        ],
+        "rang": 1,
+        "top": [
+          "article-113",
+          "considerant-179",
+          "article-2",
+          "article-2-par-1",
+          "article-112-par-2"
+        ]
+      },
+      {
+        "question": "Mon logiciel d'IA qui trie les CV des candidats est-il à haut risque ?",
+        "attendu": [
+          "annexe-III",
+          "article-6"
+        ],
+        "rang": 3,
+        "top": [
+          "considerant-57",
+          "considerant-56",
+          "annexe-III",
+          "article-25",
+          "article-9"
+        ]
+      },
+      {
+        "question": "Comment savoir si mon système d'IA est classé à haut risque ?",
+        "attendu": [
+          "article-6"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-52",
+          "article-6-par-1",
+          "article-80",
+          "article-80-par-2",
+          "article-80-par-1"
+        ]
+      },
+      {
+        "question": "Est-ce qu'une entreprise peut analyser les émotions de ses salariés avec une IA ?",
+        "attendu": [
+          "article-5"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-44",
+          "considerant-18",
+          "annexe-III",
+          "considerant-63",
+          "article-50-par-3"
+        ]
+      },
+      {
+        "question": "La notation sociale des citoyens par une IA est-elle autorisée ?",
+        "attendu": [
+          "article-5"
+        ],
+        "rang": 5,
+        "top": [
+          "considerant-31",
+          "considerant-58",
+          "annexe-III",
+          "considerant-3",
+          "article-5-par-2"
+        ]
+      },
+      {
+        "question": "La police peut-elle utiliser la reconnaissance faciale en temps réel dans la rue ?",
+        "attendu": [
+          "article-5"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-34",
+          "article-5-par-3",
+          "considerant-35",
+          "article-5-par-2",
+          "article-5-par-4"
+        ]
+      },
+      {
+        "question": "Que doit contenir la documentation technique d'un système à haut risque ?",
+        "attendu": [
+          "article-11",
+          "annexe-IV"
+        ],
+        "rang": 1,
+        "top": [
+          "article-11",
+          "considerant-71",
+          "considerant-66",
+          "considerant-173",
+          "considerant-75"
+        ]
+      },
+      {
+        "question": "Combien de temps le fournisseur doit-il garder les logs générés par son IA ?",
+        "attendu": [
+          "article-19"
+        ],
+        "rang": 1,
+        "top": [
+          "article-19",
+          "article-18",
+          "article-22",
+          "article-22-par-3",
+          "article-50"
+        ]
+      },
+      {
+        "question": "Dois-je former mes employés qui utilisent de l'IA ?",
+        "attendu": [
+          "article-4"
+        ],
+        "rang": 1,
+        "top": [
+          "article-4",
+          "considerant-56",
+          "considerant-57",
+          "considerant-3",
+          "article-26"
+        ]
+      },
+      {
+        "question": "Dois-je indiquer qu'une image a été générée ou modifiée par une IA ?",
+        "attendu": [
+          "article-50"
+        ],
+        "rang": 1,
+        "top": [
+          "article-50-par-4",
+          "considerant-134",
+          "article-50-par-2",
+          "article-50",
+          "considerant-136"
+        ]
+      },
+      {
+        "question": "Quelles sont les obligations des fournisseurs de modèles d'IA à usage général ?",
+        "attendu": [
+          "article-53"
+        ],
+        "rang": 5,
+        "top": [
+          "considerant-114",
+          "article-55-par-1",
+          "considerant-106",
+          "considerant-109",
+          "article-53-par-1"
+        ]
+      },
+      {
+        "question": "Quand un modèle comme GPT est-il considéré comme présentant un risque systémique ?",
+        "attendu": [
+          "article-51",
+          "annexe-XIII"
+        ],
+        "rang": 4,
+        "top": [
+          "considerant-111",
+          "considerant-110",
+          "article-52",
+          "article-51",
+          "article-52-par-3"
+        ]
+      },
+      {
+        "question": "Quelles obligations supplémentaires pour les modèles d'IA à risque systémique ?",
+        "attendu": [
+          "article-55"
+        ],
+        "rang": 1,
+        "top": [
+          "article-55-par-1",
+          "considerant-114",
+          "article-55",
+          "article-55-par-3",
+          "article-55-par-2"
+        ]
+      },
+      {
+        "question": "Quelles amendes pour les fournisseurs de modèles d'IA à usage général ?",
+        "attendu": [
+          "article-101"
+        ],
+        "rang": 1,
+        "top": [
+          "article-101-par-1",
+          "article-101-par-6",
+          "article-101-par-5",
+          "article-101-par-3",
+          "article-101-par-2"
+        ]
+      },
+      {
+        "question": "Mon système d'IA à haut risque doit-il porter le marquage CE ?",
+        "attendu": [
+          "article-48"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-129",
+          "article-48",
+          "article-24",
+          "article-24-par-1",
+          "article-23"
+        ]
+      },
+      {
+        "question": "Que contient la déclaration UE de conformité ?",
+        "attendu": [
+          "article-47",
+          "annexe-V"
+        ],
+        "rang": 1,
+        "top": [
+          "article-47-par-2",
+          "annexe-V",
+          "article-47",
+          "article-47-par-3",
+          "article-47-par-1"
+        ]
+      },
+      {
+        "question": "Dois-je enregistrer mon système d'IA dans une base de données européenne ?",
+        "attendu": [
+          "article-49",
+          "article-71"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-131",
+          "article-49-par-1",
+          "article-49",
+          "article-49-par-3",
+          "article-49-par-2"
+        ]
+      },
+      {
+        "question": "Qui doit réaliser une analyse d'impact sur les droits fondamentaux ?",
+        "attendu": [
+          "article-27"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-96",
+          "article-27-par-2",
+          "article-27",
+          "article-27-par-3",
+          "article-27-par-1"
+        ]
+      },
+      {
+        "question": "Ai-je le droit d'obtenir une explication si une IA a pris une décision me concernant ?",
+        "attendu": [
+          "article-86"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-171",
+          "article-86",
+          "considerant-93",
+          "considerant-20",
+          "article-61"
+        ]
+      },
+      {
+        "question": "Où puis-je porter plainte si je pense qu'une IA enfreint le règlement ?",
+        "attendu": [
+          "article-85"
+        ],
+        "rang": null,
+        "top": [
+          "considerant-170",
+          "article-89",
+          "article-101",
+          "article-101-par-1",
+          "considerant-58"
+        ]
+      },
+      {
+        "question": "Que doit vérifier un importateur avant de vendre un système d'IA à haut risque ?",
+        "attendu": [
+          "article-23"
+        ],
+        "rang": 1,
+        "top": [
+          "article-23-par-1",
+          "article-24-par-1",
+          "article-24",
+          "article-23",
+          "considerant-155"
+        ]
+      },
+      {
+        "question": "Quelles sont les obligations d'un distributeur de systèmes d'IA ?",
+        "attendu": [
+          "article-24"
+        ],
+        "rang": 1,
+        "top": [
+          "article-24",
+          "article-24-par-6",
+          "article-24-par-1",
+          "article-24-par-5",
+          "article-24-par-3"
+        ]
+      },
+      {
+        "question": "Si je modifie fortement un système d'IA acheté, est-ce que je deviens le fournisseur ?",
+        "attendu": [
+          "article-25"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-84",
+          "article-25",
+          "considerant-86",
+          "article-25-par-1",
+          "article-43-par-4"
+        ]
+      },
+      {
+        "question": "Comment mettre en place un système de gestion des risques pour mon IA ?",
+        "attendu": [
+          "article-9"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-65",
+          "article-9",
+          "article-9-par-5",
+          "article-9-par-2",
+          "article-17"
+        ]
+      },
+      {
+        "question": "Quelles exigences de cybersécurité et de robustesse pour une IA à haut risque ?",
+        "attendu": [
+          "article-15"
+        ],
+        "rang": 1,
+        "top": [
+          "article-15-par-4",
+          "article-15-par-5",
+          "considerant-66",
+          "article-15-par-1",
+          "considerant-122"
+        ]
+      },
+      {
+        "question": "Que doit comprendre le système de gestion de la qualité d'un fournisseur ?",
+        "attendu": [
+          "article-17"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-81",
+          "article-17",
+          "article-17-par-4",
+          "article-17-par-1",
+          "article-17-par-2"
+        ]
+      },
+      {
+        "question": "Les PME bénéficient-elles d'aides ou d'allègements ?",
+        "attendu": [
+          "article-62"
+        ],
+        "rang": 5,
+        "top": [
+          "article-99-par-6",
+          "considerant-143",
+          "considerant-58",
+          "article-99-par-1",
+          "article-62"
+        ]
+      },
+      {
+        "question": "Le règlement s'applique-t-il aux systèmes d'IA militaires ?",
+        "attendu": [
+          "article-2"
+        ],
+        "rang": 1,
+        "top": [
+          "article-2-par-3",
+          "considerant-24",
+          "article-2",
+          "article-2-par-12",
+          "article-2-par-6"
+        ]
+      },
+      {
+        "question": "Quel est le rôle du Bureau de l'IA ?",
+        "attendu": [
+          "article-64"
+        ],
+        "rang": null,
+        "top": [
+          "article-3-point-47",
+          "article-65-par-8",
+          "article-62-par-3",
+          "article-56-par-8",
+          "article-65-par-2"
+        ]
+      },
+      {
+        "question": "Que se passe-t-il pour les systèmes d'IA déjà sur le marché avant l'application du règlement ?",
+        "attendu": [
+          "article-111"
+        ],
+        "rang": 4,
+        "top": [
+          "considerant-177",
+          "considerant-25",
+          "article-2-par-8",
+          "article-111",
+          "considerant-24"
+        ]
+      },
+      {
+        "question": "Comment protéger un salarié qui signale une infraction au règlement ?",
+        "attendu": [
+          "article-87"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-172",
+          "article-87",
+          "article-26-par-10",
+          "considerant-168",
+          "considerant-33"
+        ]
+      },
+      {
+        "question": "Les personnes qui participent à un test réel d'une IA doivent-elles donner leur consentement ?",
+        "attendu": [
+          "article-61"
+        ],
+        "rang": 2,
+        "top": [
+          "considerant-141",
+          "article-61",
+          "article-60-par-5",
+          "considerant-35",
+          "article-76-par-5"
+        ]
+      }
+    ]
+  }
+}

@@ -8,3 +8,39 @@
 {"question": "Est-ce qu'un humain doit pouvoir surveiller et arrêter les décisions de mon IA ?", "attendu": "article-14"}
 {"question": "Une startup peut-elle tester son IA avec l'accompagnement des autorités avant de la lancer ?", "attendu": "article-57"}
 {"question": "Que dois-je faire si mon IA provoque un accident grave ?", "attendu": "article-73"}
+{"question": "Qu'est-ce qu'un système d'IA au sens du règlement ?", "attendu": "article-3-point-1"}
+{"question": "Qui est considéré comme fournisseur d'un système d'IA ?", "attendu": "article-3-point-3"}
+{"question": "C'est quoi un modèle d'IA à usage général ?", "attendu": "article-3-point-63"}
+{"question": "Qu'est-ce qu'un deepfake selon le règlement ?", "attendu": "article-3-point-60"}
+{"question": "À partir de quand le règlement s'applique-t-il ?", "attendu": "article-113"}
+{"question": "Mon logiciel d'IA qui trie les CV des candidats est-il à haut risque ?", "attendu": ["annexe-III", "article-6"]}
+{"question": "Comment savoir si mon système d'IA est classé à haut risque ?", "attendu": "article-6"}
+{"question": "Est-ce qu'une entreprise peut analyser les émotions de ses salariés avec une IA ?", "attendu": "article-5"}
+{"question": "La notation sociale des citoyens par une IA est-elle autorisée ?", "attendu": "article-5"}
+{"question": "La police peut-elle utiliser la reconnaissance faciale en temps réel dans la rue ?", "attendu": "article-5"}
+{"question": "Que doit contenir la documentation technique d'un système à haut risque ?", "attendu": ["article-11", "annexe-IV"]}
+{"question": "Combien de temps le fournisseur doit-il garder les logs générés par son IA ?", "attendu": "article-19"}
+{"question": "Dois-je former mes employés qui utilisent de l'IA ?", "attendu": "article-4"}
+{"question": "Dois-je indiquer qu'une image a été générée ou modifiée par une IA ?", "attendu": "article-50"}
+{"question": "Quelles sont les obligations des fournisseurs de modèles d'IA à usage général ?", "attendu": "article-53"}
+{"question": "Quand un modèle comme GPT est-il considéré comme présentant un risque systémique ?", "attendu": ["article-51", "annexe-XIII"]}
+{"question": "Quelles obligations supplémentaires pour les modèles d'IA à risque systémique ?", "attendu": "article-55"}
+{"question": "Quelles amendes pour les fournisseurs de modèles d'IA à usage général ?", "attendu": "article-101"}
+{"question": "Mon système d'IA à haut risque doit-il porter le marquage CE ?", "attendu": "article-48"}
+{"question": "Que contient la déclaration UE de conformité ?", "attendu": ["article-47", "annexe-V"]}
+{"question": "Dois-je enregistrer mon système d'IA dans une base de données européenne ?", "attendu": ["article-49", "article-71"]}
+{"question": "Qui doit réaliser une analyse d'impact sur les droits fondamentaux ?", "attendu": "article-27"}
+{"question": "Ai-je le droit d'obtenir une explication si une IA a pris une décision me concernant ?", "attendu": "article-86"}
+{"question": "Où puis-je porter plainte si je pense qu'une IA enfreint le règlement ?", "attendu": "article-85"}
+{"question": "Que doit vérifier un importateur avant de vendre un système d'IA à haut risque ?", "attendu": "article-23"}
+{"question": "Quelles sont les obligations d'un distributeur de systèmes d'IA ?", "attendu": "article-24"}
+{"question": "Si je modifie fortement un système d'IA acheté, est-ce que je deviens le fournisseur ?", "attendu": "article-25"}
+{"question": "Comment mettre en place un système de gestion des risques pour mon IA ?", "attendu": "article-9"}
+{"question": "Quelles exigences de cybersécurité et de robustesse pour une IA à haut risque ?", "attendu": "article-15"}
+{"question": "Que doit comprendre le système de gestion de la qualité d'un fournisseur ?", "attendu": "article-17"}
+{"question": "Les PME bénéficient-elles d'aides ou d'allègements ?", "attendu": "article-62"}
+{"question": "Le règlement s'applique-t-il aux systèmes d'IA militaires ?", "attendu": "article-2"}
+{"question": "Quel est le rôle du Bureau de l'IA ?", "attendu": "article-64"}
+{"question": "Que se passe-t-il pour les systèmes d'IA déjà sur le marché avant l'application du règlement ?", "attendu": "article-111"}
+{"question": "Comment protéger un salarié qui signale une infraction au règlement ?", "attendu": "article-87"}
+{"question": "Les personnes qui participent à un test réel d'une IA doivent-elles donner leur consentement ?", "attendu": "article-61"}

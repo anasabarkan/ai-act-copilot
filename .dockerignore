@@ -1,0 +1,8 @@
+.git
+.ipynb_checkpoints
+**/__pycache__
+notebooks
+data/processed
+data/qdrant
+data/eval
+.env

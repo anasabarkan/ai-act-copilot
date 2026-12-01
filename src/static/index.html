@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Act Copilot</title>
+<style>
+  :root { --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --card:#fff; --line:#e7e5e4; --accent:#1d4ed8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1c1917; --fg:#f5f5f4; --muted:#a8a29e; --card:#292524; --line:#44403c; --accent:#93c5fd; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  form { display:flex; gap:8px; }
+  input { flex:1; min-width:0; padding:10px 12px; border:1px solid var(--line); border-radius:8px;
+          background:var(--card); color:var(--fg); font:inherit; }
+  button { padding:10px 16px; border:0; border-radius:8px; background:var(--accent); color:var(--bg);
+           font:inherit; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .exemples { margin:10px 0 24px; display:flex; flex-wrap:wrap; gap:6px; }
+  .exemples a { font-size:.85rem; color:var(--accent); cursor:pointer; text-decoration:underline; }
+  .carte { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-top:16px; }
+  .reponse { white-space:pre-wrap; }
+  .cite { color:var(--accent); font-weight:600; }
+  details { border-top:1px solid var(--line); padding:8px 0; }
+  summary { cursor:pointer; }
+  details pre { white-space:pre-wrap; font:13px/1.5 ui-monospace, monospace; color:var(--muted); }
+  .note { color:var(--muted); font-size:.85rem; }
+  .erreur { color:#dc2626; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Act Copilot</h1>
+  <p class="sub">Questions sur le règlement (UE) 2024/1689, réponses citant les articles. Pas un conseil juridique.</p>
+  <form id="f">
+    <input id="q" placeholder="Ex. : Quelles pratiques d'IA sont interdites ?" autocomplete="off">
+    <button id="b">Demander</button>
+  </form>
+  <div class="exemples" id="ex"></div>
+  <div id="sortie"></div>
+</main>
+<script>
+const EXEMPLES = ["Quelles pratiques d'IA sont interdites ?", "Qu'est-ce qu'un déployeur ?",
+  "Quelles sont les amendes ?", "Mon IA qui trie des CV est-elle à haut risque ?"];
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+EXEMPLES.forEach(e => { const a = document.createElement("a"); a.textContent = e;
+  a.onclick = () => { $("q").value = e; envoyer(); }; $("ex").appendChild(a); });
+
+async function appel(url, question) {
+  const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"},
+                              body: JSON.stringify({question})});
+  return {ok: r.ok, status: r.status, data: await r.json()};
+}
+
+function sources(liste) {
+  return liste.map(s => `<details><summary><b>${esc(s.id)}</b> — ${esc(s.titre)}</summary>
+    <pre>${esc(s.texte)}</pre></details>`).join("");
+}
+
+async function envoyer(ev) {
+  if (ev) ev.preventDefault();
+  const question = $("q").value.trim();
+  if (question.length < 3) return;
+  $("b").disabled = true;
+  $("sortie").innerHTML = `<p class="note">Recherche en cours…</p>`;
+  try {
+    let r = await appel("/question", question);
+    if (r.status === 503) {
+      // Pas de clé API : on affiche seulement les extraits trouvés
+      r = await appel("/recherche", question);
+      $("sortie").innerHTML = `<div class="carte"><p class="note">Génération indisponible
+        (ANTHROPIC_API_KEY non définie). Extraits les plus pertinents :</p>
+        ${sources(r.data.resultats)}</div>`;
+    } else if (!r.ok) {
+      throw new Error(r.data.detail || r.status);
+    } else {
+      const html = esc(r.data.reponse).replace(/\[([a-zA-Z0-9\-]+)\]/g, '<span class="cite">[$1]</span>');
+      $("sortie").innerHTML = `<div class="carte"><div class="reponse">${html}</div></div>
+        <div class="carte"><b>Sources fournies au modèle</b>${sources(r.data.sources)}</div>`;
+    }
+  } catch (e) {
+    $("sortie").innerHTML = `<p class="erreur">Erreur : ${esc(String(e.message || e))}</p>`;
+  }
+  $("b").disabled = false;
+}
+$("f").onsubmit = envoyer;
+</script>
+</body>
+</html>

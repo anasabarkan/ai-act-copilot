@@ -1,24 +1,22 @@
 """
-Recherche sémantique : une question -> les k chunks les plus proches.
-Usage : python src/search.py Quelles pratiques d'IA sont interdites ?
+Recherche : une question -> les k chunks les plus pertinents.
+Usage : python src/search.py [--methode dense|bm25|hybride|hybride+rerank] Quelles pratiques d'IA sont interdites ?
 """
-import sys
+import argparse
 
-from qdrant_client import QdrantClient
-from sentence_transformers import SentenceTransformer
-
-from index import COLLECTION, MODELE, QDRANT_PATH
+from retrieval import METHODES, Retriever
 
 if __name__ == "__main__":
-    question = " ".join(sys.argv[1:]) or "Qu'est-ce qu'un déployeur ?"
-    print("Question :", question, "\n")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("question", nargs="*")
+    parser.add_argument("--methode", default="hybride+rerank", choices=METHODES)
+    parser.add_argument("-k", type=int, default=5)
+    args = parser.parse_args()
 
-    model = SentenceTransformer(MODELE)
-    client = QdrantClient(path=str(QDRANT_PATH))
+    question = " ".join(args.question) or "Qu'est-ce qu'un déployeur ?"
+    print("Question :", question, f"({args.methode})\n")
 
-    q = model.encode("query: " + question, normalize_embeddings=True)
-    resultats = client.query_points(COLLECTION, query=q.tolist(), limit=5).points
-
-    for rang, r in enumerate(resultats, start=1):
-        print(f"{rang}. {r.score:.3f}  {r.payload['id']:22s} {r.payload['titre'][:60]}")
-    client.close()
+    retriever = Retriever()
+    for rang, c in enumerate(retriever.rechercher(question, args.k, args.methode), start=1):
+        print(f"{rang}. {c['id']:22s} {c['titre'][:60]}")
+    retriever.fermer()
