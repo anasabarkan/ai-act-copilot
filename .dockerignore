@@ -1,8 +1,10 @@
 .git
+.claude
 .ipynb_checkpoints
 **/__pycache__
 notebooks
 data/processed
 data/qdrant
-data/eval
+data/feedback
+docs
 .env

@@ -38,8 +38,8 @@ def test_citations_extraites_de_la_reponse():
 
 class FauxRetriever:
     def rechercher(self, question, k, methode):
-        return [{"id": "article-5-par-1", "titre": "Pratiques interdites", "texte": "...",
-                 "parent": "article-5"}]
+        return [{"id": "article-5-par-1", "type": "paragraphe", "numero": "5.1",
+                 "titre": "Pratiques interdites", "texte": "...", "parent": "article-5"}]
 
 
 class FauxClient:

@@ -1,0 +1,32 @@
+{
+  "questions": 46,
+  "k": 5,
+  "methodes": [
+    {
+      "id": "dense",
+      "nom": "Dense (e5-small)",
+      "hit_rate": 0.76,
+      "mrr": 0.64
+    },
+    {
+      "id": "bm25",
+      "nom": "BM25",
+      "hit_rate": 0.59,
+      "mrr": 0.45
+    },
+    {
+      "id": "hybride",
+      "nom": "Hybride (RRF)",
+      "hit_rate": 0.76,
+      "mrr": 0.58
+    },
+    {
+      "id": "hybride+rerank",
+      "nom": "Hybride + reranking (mMiniLM-L12)",
+      "hit_rate": 0.85,
+      "mrr": 0.59,
+      "defaut": true
+    }
+  ],
+  "detail": "resultats_recherche.json"
+}

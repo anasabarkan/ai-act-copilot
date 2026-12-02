@@ -2,7 +2,9 @@
 
 **A retrieval-augmented assistant for the EU AI Act (Regulation (EU) 2024/1689), working on the official French text.**
 
-The full pipeline runs end to end: structure-aware ingestion, hybrid retrieval with reranking, answers from Claude with article-level citations, retrieval and answer evaluation, and a FastAPI service with a demo page and a Docker image. Open items are listed in the [Roadmap](#roadmap).
+The full pipeline runs end to end: structure-aware ingestion, hybrid retrieval with reranking, answers from Claude with article-level citations, retrieval and answer evaluation, and a bilingual web app served by FastAPI, packaged with Docker for Hugging Face Spaces. Open items are listed in the [Roadmap](#roadmap).
+
+![AI Act Copilot: a streamed answer whose citations open the official text](docs/apercu.jpg)
 
 The goal is a RAG system that answers questions about the AI Act and **cites the exact article, paragraph or definition** it relies on, and whose quality is **measured**, not assumed.
 
@@ -52,20 +54,20 @@ Instead of splitting the text every *N* characters, the regulation is split alon
 | Article      | 113   | `article-5`           |
 | Annex        | 13    | `annexe-III`          |
 | Definition   | 68    | `article-3-point-4`   |
-| Paragraph    | 398   | `article-5-par-1`     |
-| **Total**    | **772** |                     |
+| Paragraph    | 394   | `article-5-par-1`     |
+| **Total**    | **768** |                     |
 
 Each chunk carries metadata: type, number, title, chapter, source and, for definitions and paragraphs, its parent article.
 
 **Cleaning challenges solved:**
-- Repeated page headers and footers (`FR JO L du 12.7.2024`, `44/144 ELI: …`) removed.
+- Repeated page headers and footers removed. Footers come in two layouts (`44/144 ELI: …` on even pages, `ELI: … 53/144` on odd pages); a test fails if any page marker is left in a chunk. The first version only caught the even-page layout and left footer text in 24 chunks.
 - **Footnotes** use the same `(1)`, `(2)` numbering as recitals. They are detected by their content (`JO C`, `Règlement`, `Directive`, `Position`…) so that exactly 180 recitals remain.
 - French legal convention handled: article 1 is written *« Article premier »*.
 - Lines broken by the PDF layout are re-joined, while keeping list items (`1.`, `a)`, `i)`) on separate lines.
 
 **Parent-child chunking for definitions.** Article 3 (« Définitions ») is 19,000 characters long and defines 68 terms. Embedded as a single vector, it becomes too vague to retrieve. Each definition is therefore stored as its own child chunk, linked to its parent article.
 
-**Parent-child chunking for long articles.** e5-small reads at most 512 tokens, so any article longer than 2,000 characters was mostly truncated. The 59 articles above that threshold are also split into one child chunk per numbered paragraph (398 in total). Each paragraph starts with a context header (`Article 5 — Pratiques interdites en matière d’IA, paragraphe 1`) so it stays meaningful on its own. The full article is kept as the parent.
+**Parent-child chunking for long articles.** e5-small reads at most 512 tokens, so any article longer than 2,000 characters was mostly truncated. The 58 articles above that threshold that have numbered paragraphs are also split into one child chunk per paragraph (394 in total). Each paragraph starts with a context header (`Article 5 — Pratiques interdites en matière d’IA, paragraphe 1`) so it stays meaningful on its own. The full article is kept as the parent.
 
 **Automated tests.** The script fails if it does not recover the official structure: 180 recitals, 113 articles numbered 1 to 113, 13 annexes and 68 definitions. It also fails if a child chunk points to a parent that does not exist.
 
@@ -115,29 +117,41 @@ python src/evaluate.py dense hybride       # some methods
 python src/evaluate_answers.py 10          # first 10 questions, 2 Claude calls each
 ```
 
-### 6. API and demo (`src/api.py`)
+### 6. Web app (`src/static/`) and API (`src/api.py`)
 
 ```bash
 uvicorn api:app --app-dir src --port 8000  # then open http://localhost:8000
 ```
 
+A single-page app in plain HTML, CSS and JavaScript (no framework, no build step), in **French and English**, light and dark:
+
+- **Ask**: the answer is **streamed** as Claude writes it, after a progress line (*searching → reading 6 passages → writing*). Citations appear as readable chips (**Art. 5 §1**, **Recital 28**); clicking one opens the official text in a side panel, with links to the full article and to EUR-Lex. A citation that matches no retrieved passage is shown struck through. Example questions are grouped by theme; answers can be copied and rated 👍/👎 (feedback is logged to extend the evaluation set).
+- **Browse**: the whole regulation as it is chunked: a filterable table of contents (chapters, articles, annexes, recitals) and a reader with deep links to each paragraph (`/texte/article-5#article-5-par-1`). It works without an API key.
+- **Evaluation**: the retrieval metrics and the result of every evaluation question, read from `data/eval/`.
+- **About**: how the pipeline works, its limits and the author.
+
+Accessibility: keyboard navigation, focus kept inside the side panel, `aria-live` answers, skip link, reduced-motion support.
+
 | Route | Purpose |
 |---|---|
-| `GET /` | demo page: ask a question, read the cited answer and the sources |
-| `POST /question` | `{"question": "..."}` → answer, valid and invalid citations, sources |
-| `POST /recherche` | retrieval only (works without an API key) |
-| `GET /sante` | health check |
+| `POST /api/question/flux` | answer as Server-Sent Events: `etape`, `sources`, `texte` (chunks), `fin` (citations), `erreur` |
+| `POST /api/question` | the same answer in one JSON response |
+| `POST /api/recherche` | retrieval only (works without an API key) |
+| `GET /api/sommaire`, `GET /api/texte/{id}` | table of contents and any chunk with its children |
+| `GET /api/evaluation` | evaluation results |
+| `POST /api/avis` | visitor feedback |
+| `GET /api/docs` | interactive API documentation |
 
-Without `ANTHROPIC_API_KEY`, the page falls back to showing the retrieved passages.
+**Protecting the API key on a public demo.** Each visitor is limited to `LIMITE_PAR_HEURE` questions per hour (default 10), repeated questions are served from a cache, questions are capped at 500 characters, and the model can be switched with `MODELE_LLM`. Without `ANTHROPIC_API_KEY`, the app still searches and browses.
 
-**Docker.** The image runs ingestion and indexing at build time and downloads the models once, so the container starts offline:
+**Docker and Hugging Face Spaces.** The image runs ingestion and indexing at build time and downloads the models once, so the container starts offline. It runs as a non-root user and listens on `$PORT`. [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md) gives the steps to publish it as a free Hugging Face Space.
 
 ```bash
 docker build -t ai-act-copilot .           # needs data/raw/ai_act_fr.pdf
 docker run -p 8000:8000 -e ANTHROPIC_API_KEY ai-act-copilot
 ```
 
-**Tests.** `python -m pytest tests` runs unit tests (tokenizer, BM25, rank fusion, citation parsing) that need no model.
+**Tests.** `python -m pytest tests` runs unit tests (tokenizer, BM25, rank fusion, citation parsing and labels, EUR-Lex links, rate limiter, cache, and the answer step with a fake Claude client) that need no model.
 
 ---
 
@@ -147,16 +161,18 @@ docker run -p 8000:8000 -e ANTHROPIC_API_KEY ai-act-copilot
 
 | Method | Hit Rate@5 | MRR |
 |---|:---:|:---:|
-| dense (e5-small) | 0.74 | **0.64** |
+| dense (e5-small) | 0.76 | **0.64** |
 | BM25 | 0.59 | 0.45 |
-| hybrid (RRF) | 0.76 | 0.59 |
-| hybrid + rerank (mMiniLM-L12) | **0.85** | 0.57 |
+| hybrid (RRF) | 0.76 | 0.58 |
+| hybrid + rerank (mMiniLM-L12) | **0.85** | 0.59 |
+
+Measured on the 768 chunks after the footer clean-up. Before it (772 chunks, with footer text in 24 of them), dense was at 0.74 / 0.64 and hybrid + rerank at 0.85 / 0.57.
 
 A larger reranker, `BAAI/bge-reranker-v2-m3` (568M parameters), was also tried. On the CPU of the development laptop it had not finished the 46 questions after an hour and was stopped, so it needs a GPU to be usable. The default stays the small mMiniLM model (118M), with which a search through the API takes about 7.5 s on the same laptop's CPU.
 
-- **BM25 alone is weak** on questions phrased in everyday words, but it is not redundant. With fusion and reranking, 6 questions that dense search missed are answered: AI literacy (article 4, now 1st), CV screening (annex III), the systemic-risk threshold (article 51), substantial modification (article 25), systems already on the market (article 111) and the definition of an AI system. One is lost: the role of the AI Office (article 64, 1st with dense search alone).
-- **Reranking raises recall but not the ranking**: the small multilingual cross-encoder gets 85 % of expected chunks into the top 5, against 74 % for dense alone, but places them lower (MRR 0.57 vs 0.64). For generation, recall is what matters, since all 6 chunks are given to the model; this is why `hybride+rerank` is the default.
-- **Still missed by every method**: the chatbot transparency question (article 50), the deepfake definition (article 3, point 60) and emotion recognition at work (article 5). The questions use words (*chatbot*, *deepfake*) that the French text never uses (*hypertrucage*, *système destiné à interagir*). Query rewriting (having the LLM restate the question in the regulation's vocabulary before searching) is the next thing to try.
+- **BM25 alone is weak** on questions phrased in everyday words, but it is not redundant. With fusion and reranking, 5 questions that dense search missed are answered: AI literacy (article 4, now 1st), systems already on the market (article 111, now 1st), substantial modification (article 25), CV screening (annex III) and the systemic-risk threshold (article 51). One is lost: the role of the AI Office (article 64, 1st with dense search alone).
+- **Reranking raises recall more than ranking**: the small multilingual cross-encoder gets 85 % of expected chunks into the top 5, against 76 % for dense alone, but places them slightly lower (MRR 0.59 vs 0.64). For generation, recall is what matters, since all 6 chunks are given to the model; this is why `hybride+rerank` is the default.
+- **Still missed by every method** (6 questions): chatbot transparency (article 50), regulatory sandboxes for startups (article 57), the definitions of *provider* and *deepfake* (article 3), emotion recognition at work (article 5) and where to file a complaint (article 85). Most use words the French text never uses (*chatbot*, *deepfake*, *startup*, against *système destiné à interagir*, *hypertrucage*, *bac à sable réglementaire*). Query rewriting (having the LLM restate the question in the regulation's vocabulary before searching) is the next thing to try.
 
 ### First baseline (10 questions, dense only)
 
@@ -202,6 +218,8 @@ Hit Rate@5 = 0.80, MRR = 0.70.
 - [x] Answer generation with article-level citations, checked against the sources
 - [x] Answer quality evaluation (citation accuracy + LLM-as-a-judge faithfulness)
 - [x] FastAPI service, Docker image and a demo interface
+- [x] Bilingual web app: streamed answers, clickable citations, browsable regulation, evaluation page
+- [ ] Publish the demo on Hugging Face Spaces ([steps](docs/DEPLOIEMENT.md))
 - [ ] Run the answer evaluation and publish its results
 - [ ] Query rewriting into the regulation's vocabulary (chatbot → *système destiné à interagir*)
 - [ ] Handle the 2026 *Digital Omnibus on AI* amendments
@@ -257,8 +275,10 @@ ai-act-copilot/
 │   ├── evaluate.py          # retrieval metrics
 │   ├── evaluate_answers.py  # answer metrics
 │   ├── api.py               # FastAPI service
-│   └── static/index.html    # demo page
+│   └── static/              # web app (index.html, app.js, app.css)
 ├── tests/
+├── deploy/huggingface/      # Space configuration
+├── docs/                    # deployment guide, screenshot
 ├── Dockerfile
 ├── requirements.txt
 └── README.md

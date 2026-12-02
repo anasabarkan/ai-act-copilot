@@ -3,92 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Act Copilot</title>
-<style>
-  :root { --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --card:#fff; --line:#e7e5e4; --accent:#1d4ed8; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#1c1917; --fg:#f5f5f4; --muted:#a8a29e; --card:#292524; --line:#44403c; --accent:#93c5fd; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
-  h1 { font-size:1.5rem; margin:0 0 4px; }
-  .sub { color:var(--muted); margin:0 0 24px; }
-  form { display:flex; gap:8px; }
-  input { flex:1; min-width:0; padding:10px 12px; border:1px solid var(--line); border-radius:8px;
-          background:var(--card); color:var(--fg); font:inherit; }
-  button { padding:10px 16px; border:0; border-radius:8px; background:var(--accent); color:var(--bg);
-           font:inherit; font-weight:600; cursor:pointer; }
-  button:disabled { opacity:.5; cursor:wait; }
-  .exemples { margin:10px 0 24px; display:flex; flex-wrap:wrap; gap:6px; }
-  .exemples a { font-size:.85rem; color:var(--accent); cursor:pointer; text-decoration:underline; }
-  .carte { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-top:16px; }
-  .reponse { white-space:pre-wrap; }
-  .cite { color:var(--accent); font-weight:600; }
-  details { border-top:1px solid var(--line); padding:8px 0; }
-  summary { cursor:pointer; }
-  details pre { white-space:pre-wrap; font:13px/1.5 ui-monospace, monospace; color:var(--muted); }
-  .note { color:var(--muted); font-size:.85rem; }
-  .erreur { color:#dc2626; }
-</style>
+<title>AI Act Copilot — questions sur le règlement européen sur l'IA</title>
+<meta name="description" content="Posez vos questions sur l'AI Act (Règlement (UE) 2024/1689) et obtenez des réponses qui citent l'article exact.">
+<meta property="og:title" content="AI Act Copilot">
+<meta property="og:description" content="Questions sur l'AI Act, réponses citant l'article exact. Assistant RAG évalué sur 46 questions.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/static/apercu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-<main>
-  <h1>AI Act Copilot</h1>
-  <p class="sub">Questions sur le règlement (UE) 2024/1689, réponses citant les articles. Pas un conseil juridique.</p>
-  <form id="f">
-    <input id="q" placeholder="Ex. : Quelles pratiques d'IA sont interdites ?" autocomplete="off">
-    <button id="b">Demander</button>
-  </form>
-  <div class="exemples" id="ex"></div>
-  <div id="sortie"></div>
+<a class="saut" href="#contenu" data-t="saut">Aller au contenu</a>
+
+<header class="barre">
+  <div class="barre-interieur">
+    <a class="marque" href="/" data-lien>
+      <span class="logo" aria-hidden="true">§</span>
+      <span>AI Act <b>Copilot</b></span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="/" data-lien data-vue="demander" data-t="nav_demander">Demander</a>
+      <a href="/parcourir" data-lien data-vue="parcourir" data-t="nav_parcourir">Parcourir</a>
+      <a href="/evaluation" data-lien data-vue="evaluation" data-t="nav_evaluation">Évaluation</a>
+      <a href="/a-propos" data-lien data-vue="a-propos" data-t="nav_apropos">À propos</a>
+    </nav>
+    <div class="outils">
+      <div class="langues" role="group" aria-label="Langue / Language">
+        <button type="button" data-langue="fr" aria-pressed="true">FR</button>
+        <button type="button" data-langue="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="icone" id="theme" aria-label="Changer de thème" data-t-aria="theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+
+  <!-- ============ Demander ============ -->
+  <section class="vue" id="vue-demander" hidden>
+    <div class="accueil" id="accueil">
+      <p class="sur-titre" data-t="sur_titre">Règlement (UE) 2024/1689</p>
+      <h1 data-t="titre">Posez vos questions sur l'AI Act</h1>
+      <p class="intro" data-t="intro">Chaque réponse cite l'article, le paragraphe ou la définition exacte du texte officiel. Cliquez sur une citation pour lire le passage.</p>
+    </div>
+
+    <div class="fil" id="fil" aria-live="polite"></div>
+
+    <div class="composeur-zone">
+      <form class="composeur" id="composeur">
+        <label for="question" class="visuellement-cache" data-t="label_question">Votre question</label>
+        <textarea id="question" rows="1" maxlength="500" data-t-ph="placeholder"
+          placeholder="Ex. : Mon IA qui trie des CV est-elle à haut risque ?"></textarea>
+        <button type="submit" class="envoyer" id="envoyer" aria-label="Envoyer" data-t-aria="envoyer">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
+        </button>
+      </form>
+      <p class="mention" data-t="mention">Outil d'information, pas un conseil juridique. Vérifiez toujours le texte officiel.</p>
+    </div>
+
+    <div class="exemples" id="exemples"></div>
+  </section>
+
+  <!-- ============ Parcourir ============ -->
+  <section class="vue" id="vue-parcourir" hidden>
+    <div class="parcourir">
+      <aside class="sommaire" aria-label="Sommaire du règlement" data-t-aria="sommaire">
+        <div class="filtre">
+          <label for="filtre" class="visuellement-cache" data-t="filtrer">Filtrer</label>
+          <input id="filtre" type="search" data-t-ph="filtrer_ph" placeholder="Filtrer : « données », « article 50 »…" autocomplete="off">
+        </div>
+        <div id="sommaire-liste" class="sommaire-liste"><p class="discret" data-t="chargement">Chargement…</p></div>
+      </aside>
+      <article class="lecture" id="lecture" tabindex="-1">
+        <div class="lecture-vide">
+          <h1 data-t="parcourir_titre">Parcourir le règlement</h1>
+          <p data-t="parcourir_intro">113 articles, 13 annexes et 180 considérants, découpés tels que l'assistant les cite. Choisissez un article dans le sommaire.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Évaluation ============ -->
+  <section class="vue page" id="vue-evaluation" hidden>
+    <h1 data-t="eval_titre">Une qualité mesurée, pas supposée</h1>
+    <p class="intro" data-t="eval_intro">Avant de répondre, l'assistant doit retrouver le bon passage. Cette étape est mesurée sur des questions écrites comme un utilisateur les poserait, chacune avec l'article qui y répond.</p>
+    <div id="eval-contenu"><p class="discret" data-t="chargement">Chargement…</p></div>
+  </section>
+
+  <!-- ============ À propos ============ -->
+  <section class="vue page" id="vue-a-propos" hidden>
+    <div id="apropos-contenu"></div>
+  </section>
 </main>
-<script>
-const EXEMPLES = ["Quelles pratiques d'IA sont interdites ?", "Qu'est-ce qu'un déployeur ?",
-  "Quelles sont les amendes ?", "Mon IA qui trie des CV est-elle à haut risque ?"];
-const $ = id => document.getElementById(id);
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-EXEMPLES.forEach(e => { const a = document.createElement("a"); a.textContent = e;
-  a.onclick = () => { $("q").value = e; envoyer(); }; $("ex").appendChild(a); });
 
-async function appel(url, question) {
-  const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"},
-                              body: JSON.stringify({question})});
-  return {ok: r.ok, status: r.status, data: await r.json()};
-}
+<!-- Panneau de lecture d'une source -->
+<div class="voile" id="voile" hidden></div>
+<aside class="panneau" id="panneau" role="dialog" aria-modal="true" aria-labelledby="panneau-titre" hidden>
+  <div class="panneau-tete">
+    <div>
+      <p class="panneau-libelle" id="panneau-libelle"></p>
+      <h2 id="panneau-titre"></h2>
+    </div>
+    <button type="button" class="icone" id="panneau-fermer" aria-label="Fermer" data-t-aria="fermer">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg>
+    </button>
+  </div>
+  <div class="panneau-corps texte-officiel" id="panneau-texte"></div>
+  <div class="panneau-pied">
+    <a class="bouton secondaire" id="panneau-article" href="#" data-lien data-t="lire_article">Lire l'article complet</a>
+    <a class="bouton secondaire" id="panneau-eurlex" href="#" target="_blank" rel="noopener" data-t="eurlex">EUR-Lex ↗</a>
+  </div>
+</aside>
 
-function sources(liste) {
-  return liste.map(s => `<details><summary><b>${esc(s.id)}</b> — ${esc(s.titre)}</summary>
-    <pre>${esc(s.texte)}</pre></details>`).join("");
-}
+<div class="toast" id="toast" role="status" hidden></div>
 
-async function envoyer(ev) {
-  if (ev) ev.preventDefault();
-  const question = $("q").value.trim();
-  if (question.length < 3) return;
-  $("b").disabled = true;
-  $("sortie").innerHTML = `<p class="note">Recherche en cours…</p>`;
-  try {
-    let r = await appel("/question", question);
-    if (r.status === 503) {
-      // Pas de clé API : on affiche seulement les extraits trouvés
-      r = await appel("/recherche", question);
-      $("sortie").innerHTML = `<div class="carte"><p class="note">Génération indisponible
-        (ANTHROPIC_API_KEY non définie). Extraits les plus pertinents :</p>
-        ${sources(r.data.resultats)}</div>`;
-    } else if (!r.ok) {
-      throw new Error(r.data.detail || r.status);
-    } else {
-      const html = esc(r.data.reponse).replace(/\[([a-zA-Z0-9\-]+)\]/g, '<span class="cite">[$1]</span>');
-      $("sortie").innerHTML = `<div class="carte"><div class="reponse">${html}</div></div>
-        <div class="carte"><b>Sources fournies au modèle</b>${sources(r.data.sources)}</div>`;
-    }
-  } catch (e) {
-    $("sortie").innerHTML = `<p class="erreur">Erreur : ${esc(String(e.message || e))}</p>`;
-  }
-  $("b").disabled = false;
-}
-$("f").onsubmit = envoyer;
-</script>
+<script src="/static/app.js"></script>
 </body>
 </html>

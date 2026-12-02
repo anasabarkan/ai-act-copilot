@@ -2,6 +2,7 @@
 Indexation : chunks JSONL -> embeddings -> base vectorielle Qdrant (locale).
 """
 import json
+import shutil
 from pathlib import Path
 
 from qdrant_client import QdrantClient
@@ -31,10 +32,11 @@ if __name__ == "__main__":
                             show_progress_bar=True)
     print("Forme de la matrice :", vecteurs.shape)
 
-    # 2. Base vectorielle : on repart de zéro à chaque indexation
+    # 2. Base vectorielle : on repart de zéro à chaque indexation.
+    # On supprime le dossier entier : en mode local, delete_collection laissait d'anciens
+    # points (ceux dont l'id dépassait le nouveau nombre de chunks) dans la base.
+    shutil.rmtree(QDRANT_PATH, ignore_errors=True)
     client = QdrantClient(path=str(QDRANT_PATH))
-    if client.collection_exists(COLLECTION):
-        client.delete_collection(COLLECTION)
     client.create_collection(
         collection_name=COLLECTION,
         vectors_config=VectorParams(size=vecteurs.shape[1], distance=Distance.COSINE),
@@ -48,5 +50,7 @@ if __name__ == "__main__":
             for i, (v, c) in enumerate(zip(vecteurs, chunks))
         ],
     )
-    print(f"✅ {client.count(COLLECTION).count} vecteurs indexés dans Qdrant")
+    n = client.count(COLLECTION).count
+    assert n == len(chunks), f"{n} vecteurs indexés pour {len(chunks)} chunks"
+    print(f"✅ {n} vecteurs indexés dans Qdrant")
     client.close()

@@ -222,3 +222,6 @@ data/raw/
 
 data/processed/
 data/qdrant/
+
+# Avis des visiteurs de la démo
+data/feedback/

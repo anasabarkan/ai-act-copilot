@@ -17,7 +17,10 @@ SOURCE = "Règlement (UE) 2024/1689"
 
 # --- Lignes à supprimer ---
 ENTETE = re.compile(r"^(FR\s+)?JO L du \d")        # "FR JO L du 12.7.2024"
-PIED = re.compile(r"^\d+/\d+\s+ELI:")              # "44/144 ELI: http://..."
+# Pages paires : "44/144 ELI: http://..." ; pages impaires : "ELI: http://... 53/144"
+PIED = re.compile(r"^(\d+/\d+\s+)?ELI:")
+# Bandeau de la première page, sur des lignes isolées : "FR", "Série L", "2024/1689", "12.7.2024"
+BANDEAU = re.compile(r"^(FR|Série L|2024/1689|12\.7\.2024)$")
 NOTE = re.compile(
     r"^\(\d+\)\s+(JO [CL] |Règlement|Directive|Décision|Recommandation"
     r"|Résolution|Conseil européen|Position)"
@@ -48,7 +51,7 @@ def nettoyer(texte):
     lignes = []
     for ligne in texte.splitlines():
         l = ligne.strip()
-        if not l or ENTETE.match(l) or PIED.match(l) or NOTE.match(l):
+        if not l or ENTETE.match(l) or PIED.match(l) or BANDEAU.match(l) or NOTE.match(l):
             continue
         lignes.append(l)
     return "\n".join(lignes)
@@ -191,10 +194,20 @@ def verifier(chunks):
     numeros = [int(c["numero"]) for c in chunks if c["type"] == "article"]
     assert numeros == list(range(1, 114)), "Numérotation des articles incorrecte"
 
+    # Identifiants uniques (ils servent de citations)
+    doublons = [i for i, n in Counter(c["id"] for c in chunks).items() if n > 1]
+    assert not doublons, f"Identifiants en double : {doublons[:5]}"
+
     # Chaque enfant doit pointer vers un parent qui existe
     ids = {c["id"] for c in chunks}
     orphelins = [c["id"] for c in chunks if "parent" in c and c["parent"] not in ids]
     assert not orphelins, f"Chunks sans parent : {orphelins[:5]}"
+
+    # Aucun reste d'en-tête ou de pied de page dans le texte
+    # (le texte cite d'autres actes avec leur ELI : on cherche le motif propre aux pages, « n/144 »)
+    sales = [c["id"] for c in chunks
+             if re.search(r"oj \d+/144|\d+/144 ELI|JO L du 12\.7\.2024", c["texte"])]
+    assert not sales, f"Pieds de page restants : {sales[:5]}"
 
     print("✅ Tous les tests passent :", dict(nb))
 
