@@ -4,7 +4,7 @@
 
 The full pipeline runs end to end: structure-aware ingestion, hybrid retrieval with reranking, answers from Claude with article-level citations, retrieval and answer evaluation, and a bilingual web app served by FastAPI, packaged with Docker for Hugging Face Spaces. Open items are listed in the [Roadmap](#roadmap).
 
-![AI Act Copilot: a streamed answer whose citations open the official text](docs/apercu.jpg)
+![AI Act Copilot: the compliance dashboard, computed from the systems in the inventory](docs/apercu.jpg)
 
 The goal is a RAG system that answers questions about the AI Act and **cites the exact article, paragraph or definition** it relies on, and whose quality is **measured**, not assumed.
 
@@ -123,12 +123,17 @@ python src/evaluate_answers.py 10          # first 10 questions, 2 Claude calls 
 uvicorn api:app --app-dir src --port 8000  # then open http://localhost:8000
 ```
 
-A single-page app in plain HTML, CSS and JavaScript (no framework, no build step), in **French and English**, light and dark:
+A compliance workspace in plain HTML, CSS and JavaScript ES modules (no framework, no build step, no dependency), in **French and English**, light and dark, with a sidebar, breadcrumbs, a command palette (`Ctrl/⌘ K`) and layouts that adapt down to phone width:
 
-- **Ask**: the answer is **streamed** as Claude writes it, after a progress line (*searching → reading 6 passages → writing*). Citations appear as readable chips (**Art. 5 §1**, **Recital 28**); clicking one opens the official text in a side panel, with links to the full article and to EUR-Lex. A citation that matches no retrieved passage is shown struck through. Example questions are grouped by theme; answers can be copied and rated 👍/👎 (feedback is logged to extend the evaluation set).
-- **Browse**: the whole regulation as it is chunked: a filterable table of contents (chapters, articles, annexes, recitals) and a reader with deep links to each paragraph (`/texte/article-5#article-5-par-1`). It works without an API key.
-- **Evaluation**: the retrieval metrics and the result of every evaluation question, read from `data/eval/`.
-- **About**: how the pipeline works, its limits and the author.
+- **Copilot** (`/`): the answer is **streamed** as Claude writes it, after a progress line (*searching → reading 6 passages → writing*) and can be stopped. Citations appear as readable chips (**Art. 5 §1**, **Recital 28**); clicking one opens the official text in a side panel. A citation that matches no retrieved passage is struck through, and each source card says whether it was cited or only consulted. Conversations are kept in a history; answers can be copied and rated 👍/👎 with a comment (feedback is logged to extend the evaluation set).
+- **Risk assessment** (`/diagnostic`): six steps (system and role, Article 5 prohibited practices, Article 6 and Annex III high risk with the 6(3) derogation, Article 50 transparency, general-purpose models) with a live classification. The rules live in `js/reglement.js`; every rule and obligation links to the article it comes from.
+- **AI systems** (`/systemes`): the inventory, with search, filters by level and role, and sorting. Each system has a page listing its obligations by area (governance, data, transparency, human oversight…), its application date (Article 113), and a checklist that tracks progress.
+- **Dashboard** (`/tableau-de-bord`): compliance score, risk distribution, deadlines, a systems × areas heatmap, recommendations and recent activity, all computed from the inventory, never from sample numbers. On a first visit it explains the three steps and can load five clearly labelled example systems.
+- **Obligations & timeline** (`/obligations`): the four risk levels and general-purpose models, the obligations of each regime, the application timeline and the maximum fines.
+- **Regulation text** (`/parcourir`, `/texte/{id}`): the whole regulation as it is chunked, with a filterable table of contents and deep links to each paragraph (`/texte/article-6#article-6-par-3`).
+- **Measured quality** (`/evaluation`) and **About** (`/a-propos`).
+
+The workspace (systems, checklist, conversations) is stored in the browser's `localStorage`: no account, no database, nothing sent to the server except Copilot questions. It can be exported to JSON, imported or reset from the top-right menu. Search, browsing, the assessment and the dashboard all work without an API key.
 
 Accessibility: keyboard navigation, focus kept inside the side panel, `aria-live` answers, skip link, reduced-motion support.
 
@@ -275,7 +280,8 @@ ai-act-copilot/
 │   ├── evaluate.py          # retrieval metrics
 │   ├── evaluate_answers.py  # answer metrics
 │   ├── api.py               # FastAPI service
-│   └── static/              # web app (index.html, app.js, app.css)
+│   └── static/              # web app: index.html, app.css, app.js (shell and router)
+│       └── js/              # core, icons, regulation rules, workspace, charts, pages/
 ├── tests/
 ├── deploy/huggingface/      # Space configuration
 ├── docs/                    # deployment guide, screenshot

@@ -47,6 +47,15 @@ app = FastAPI(title="AI Act Copilot", version="0.2.0", lifespan=cycle_de_vie,
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
+@app.middleware("http")
+async def revalider_statiques(request: Request, call_next):
+    # Les fichiers de l'interface sont revalidés à chaque chargement (ETag) : une mise à jour est vue tout de suite
+    reponse = await call_next(request)
+    if request.url.path.startswith("/static/") or not request.url.path.startswith("/api/"):
+        reponse.headers.setdefault("Cache-Control", "no-cache")
+    return reponse
+
+
 # ---------- Protection de la clé API : limite par visiteur + cache ----------
 
 class Limiteur:
@@ -151,11 +160,18 @@ def controler(req: Requete, request: Request):
 # ---------- Pages ----------
 
 @app.get("/", include_in_schema=False)
+@app.get("/conversation/{ident}", include_in_schema=False)
+@app.get("/tableau-de-bord", include_in_schema=False)
+@app.get("/systemes", include_in_schema=False)
+@app.get("/systemes/{ident}", include_in_schema=False)
+@app.get("/diagnostic", include_in_schema=False)
+@app.get("/diagnostic/{ident}", include_in_schema=False)
+@app.get("/obligations", include_in_schema=False)
 @app.get("/parcourir", include_in_schema=False)
 @app.get("/evaluation", include_in_schema=False)
 @app.get("/a-propos", include_in_schema=False)
 @app.get("/texte/{chunk_id}", include_in_schema=False)
-def page(chunk_id: str = ""):
+def page(chunk_id: str = "", ident: str = ""):
     # Application d'une seule page : le JavaScript lit l'URL et affiche la bonne vue
     return FileResponse(STATIC / "index.html")
 
