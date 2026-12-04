@@ -2,11 +2,38 @@
 
 **A retrieval-augmented assistant for the EU AI Act (Regulation (EU) 2024/1689), working on the official French text.**
 
-The full pipeline runs end to end: structure-aware ingestion, hybrid retrieval with reranking, answers from Claude with article-level citations, retrieval and answer evaluation, and a bilingual web app served by FastAPI, packaged with Docker for Hugging Face Spaces. Open items are listed in the [Roadmap](#roadmap).
+The full pipeline runs end to end: structure-aware ingestion, hybrid retrieval with reranking, answers from Claude with article-level citations, retrieval and answer evaluation, and a bilingual compliance workspace (Copilot, risk assessment, AI system inventory, dashboard) served by FastAPI, packaged with Docker for Hugging Face Spaces. Open items are listed in the [Roadmap](#roadmap).
 
 ![AI Act Copilot: the compliance dashboard, computed from the systems in the inventory](docs/apercu.jpg)
 
 The goal is a RAG system that answers questions about the AI Act and **cites the exact article, paragraph or definition** it relies on, and whose quality is **measured**, not assumed.
+
+---
+
+## Screenshots
+
+The dashboard above and the pages below show the five example systems the app can load on a first visit (CV pre-screening, credit scoring, a customer support assistant, demand forecasting and interview emotion analysis). See [section 6](#6-web-app-srcstatic-and-api-srcapipy) for what each page does.
+
+| | |
+|---|---|
+| ![Copilot: a streamed answer with citations and its source passages](docs/captures/copilot.jpg) | ![Risk assessment: the high-risk step with the live classification](docs/captures/diagnostic.jpg) |
+| **Copilot.** Citations open the official text; source cards show which passages were cited or only consulted, and a citation that matches no passage is struck through. *This capture uses a local test stub in place of Claude, so the answer text is a placeholder.* | **Risk assessment.** Six steps based on Articles 5, 6, 50 and 53 and Annex III; the classification and the number of obligations update with every answer. |
+| ![AI system page: obligations by area with a checklist](docs/captures/systeme.jpg) | ![Obligations and timeline: the four risk levels and the obligations of each](docs/captures/obligations.jpg) |
+| **AI system page.** Obligations grouped by area, each with its article and application date; ticking them updates the compliance score. | **Obligations & timeline.** The risk pyramid, with the number of inventoried systems at each level, and the obligations of the selected level and role. |
+| ![Regulation text: Article 6 with paragraph 3 highlighted](docs/captures/texte.jpg) | ![Measured quality: retrieval metrics per method and per question](docs/captures/evaluation.jpg) |
+| **Regulation text.** The official text as it is chunked; every paragraph has its own link (here `/texte/article-6#article-6-par-3`). | **Measured quality.** Retrieval metrics by method, the rank of the right passage, and the result of each evaluation question. |
+
+<table>
+  <tr>
+    <td width="58%"><img src="docs/captures/sombre.jpg" alt="Dark theme: the credit scoring system page"></td>
+    <td width="21%"><img src="docs/captures/mobile.jpg" alt="Dashboard on a phone, light theme"></td>
+    <td width="21%"><img src="docs/captures/mobile-sombre.jpg" alt="Dashboard on a phone, dark theme"></td>
+  </tr>
+  <tr>
+    <td><b>Dark theme</b>, following the system setting or the toggle in the header.</td>
+    <td colspan="2"><b>On a phone</b>, the layout reorganises rather than shrinks: the sidebar becomes a drawer and tables become cards.</td>
+  </tr>
+</table>
 
 ---
 
@@ -284,7 +311,7 @@ ai-act-copilot/
 │       └── js/              # core, icons, regulation rules, workspace, charts, pages/
 ├── tests/
 ├── deploy/huggingface/      # Space configuration
-├── docs/                    # deployment guide, screenshot
+├── docs/                    # deployment guide, apercu.jpg, captures/ (README screenshots)
 ├── Dockerfile
 ├── requirements.txt
 └── README.md
